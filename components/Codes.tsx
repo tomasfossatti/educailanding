@@ -8,7 +8,7 @@ export function WithCodes({ text }: { text: string }) {
   return (
     <>
       {parts.map((part, index) =>
-        CODES.test(part) ? <code key={index}>{part}</code> : <Fragment key={index}>{part}</Fragment>,
+        CODES.test(part) ? <code key={index} className="code">{part}</code> : <Fragment key={index}>{part}</Fragment>,
       )}
     </>
   );

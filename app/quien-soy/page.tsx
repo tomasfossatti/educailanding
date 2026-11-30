@@ -11,17 +11,19 @@ import { EMAIL, PERSONAL_SITE_URL, PHOTOS, ROUTES, YOUTUBE_TEDX_URL } from "@/co
 
 export const metadata: Metadata = pageMetadata("quienSoy", ROUTES.quienSoy);
 
+const PORTRAIT_SIZES = "(max-width: 639px) 100vw, (max-width: 1023px) 221px, 384px";
+
 export default function QuienSoyPage() {
   return (
     <>
       <JsonLd data={aboutGraph()} />
       {/* Apertura */}
       <Section opening>
-        <div className="grid opening">
-          <div className="d-7">
+        <div className="grid opening quien-opening">
+          <div className="d-7 t-4">
             <h1 className="display">{hero.title}</h1>
             <p className="lede">{hero.subtitle}</p>
-            <p className="secondary mt-8">{hero.facts.join(" · ")}</p>
+            <p className="facts mt-8">{hero.facts.join(" · ")}</p>
             <p className="mt-8">
               <TextLink href={PERSONAL_SITE_URL}>{hero.personalSite}</TextLink>
             </p>
@@ -30,16 +32,16 @@ export default function QuienSoyPage() {
             photo={PHOTOS.tedxEnEscena}
             ratio="portrait"
             preload
-            sizes="(max-width: 1024px) 100vw, 400px"
-            className="d-from-9 t-4"
+            sizes={PORTRAIT_SIZES}
+            className="d-from-9 t-2"
           />
         </div>
       </Section>
 
       {/* Perspectiva */}
       <Section labelledBy="perspective-title">
-        <div className="grid rule">
-          <h2 id="perspective-title" className="h2 d-5">
+        <div className="grid">
+          <h2 id="perspective-title" className="h2 d-5 split__aside">
             {perspective.title}
           </h2>
           <div className="d-from-7 prose prose--lede">
@@ -52,11 +54,9 @@ export default function QuienSoyPage() {
 
       {/* Proyectos */}
       <Section labelledBy="projects-title">
-        <div className="rule">
-          <SectionHead id="projects-title" title={projects.title}>
-            <p className="secondary prose">{projects.intro}</p>
-          </SectionHead>
-        </div>
+        <SectionHead id="projects-title" title={projects.title}>
+          <p className="secondary prose">{projects.intro}</p>
+        </SectionHead>
         <ul className="grid">
           {projects.items.map((project, index) => (
             <li key={project.title} className="d-6 t-3 peer">
@@ -64,7 +64,7 @@ export default function QuienSoyPage() {
                 photo={index === 0 ? PHOTOS.espacioIdiStand : PHOTOS.feria21Presentacion}
                 ratio="square"
                 caption={project.photoCaption}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 590px"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 590px"
               />
               <p className="label">{project.label}</p>
               <h3 className="h3">{project.title}</h3>
@@ -85,7 +85,7 @@ export default function QuienSoyPage() {
 
         {/* TEDx */}
         <div className="grid opening">
-          <div className="d-5 peer">
+          <div className="d-6 t-4 peer">
             <p className="label">{talks.tedx.label}</p>
             <h3 className="h3">{talks.tedx.title}</h3>
             <p className="secondary">{talks.tedx.text}</p>
@@ -93,12 +93,7 @@ export default function QuienSoyPage() {
               <Button href={YOUTUBE_TEDX_URL}>{talks.tedx.cta}</Button>
             </div>
           </div>
-          <PhotoFrame
-            photo={PHOTOS.tedxCharla}
-            ratio="tall"
-            sizes="(max-width: 1024px) 100vw, 400px"
-            className="d-from-9 t-4"
-          />
+          <PhotoFrame photo={PHOTOS.tedxCharla} ratio="tall" sizes={PORTRAIT_SIZES} className="d-from-9 t-2" />
         </div>
 
         {/* Ferias, congresos y sesiones con mentores */}
@@ -111,21 +106,21 @@ export default function QuienSoyPage() {
             photo={PHOTOS.feria21Stand}
             ratio="landscape"
             caption={talks.fairs.captions.stand}
-            sizes="(max-width: 1024px) 100vw, 590px"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 590px"
             className="d-6 t-3"
           />
           <PhotoFrame
             photo={PHOTOS.meetTheMentors}
             ratio="landscape"
             caption={talks.fairs.captions.mentors}
-            sizes="(max-width: 1024px) 100vw, 590px"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 590px"
             className="d-6 t-3"
           />
         </div>
 
         {/* Congreso Innova Educa 21 */}
         <div className="grid mt-16 rule">
-          <div className="d-4 peer">
+          <div className="d-6 peer">
             <p className="label">{talks.congress.label}</p>
             <h3 className="h3">{talks.congress.title}</h3>
             <p>
@@ -137,19 +132,19 @@ export default function QuienSoyPage() {
               photo={PHOTOS.innovaEducaCartel}
               ratio="tall"
               caption={talks.congress.captions.cartel}
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 250px"
+              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 384px"
             />
             <PhotoFrame
               photo={PHOTOS.innovaEducaPoster}
               ratio="tall"
               caption={talks.congress.captions.poster}
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 250px"
+              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 384px"
             />
             <PhotoFrame
               photo={PHOTOS.tonucci}
               ratio="tall"
               caption={talks.congress.captions.tonucci}
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 250px"
+              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 384px"
             />
           </div>
         </div>

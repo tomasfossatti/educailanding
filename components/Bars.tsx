@@ -63,9 +63,9 @@ export function AdoptionBars({ groups }: { groups: readonly AdoptionGroup[] }) {
     <div>
       {groups.map((group) => (
         <div key={group.name} className="bar-group">
-          <h4 className="h4">
+          <h3 className="h4">
             {group.name} <span className="count">· {group.total} inscriptos</span>
-          </h4>
+          </h3>
           <ul className="bars bars--compact">
             {group.rows.map((row) => {
               const percent = Math.round((row.value / group.total) * 100);
