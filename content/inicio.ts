@@ -4,6 +4,8 @@ export const hero = {
     "Educai es una plataforma con IA que convierte las conversaciones de estudio en información útil para que el docente decida mejor sus clases.",
   primaryCta: "Sumate al piloto 2027",
   secondaryCta: "Ver resultados del test",
+  /** Señales de respaldo debajo de las acciones (los nombres salen de content/quien-soy.ts). */
+  proof: "Presentado en TEDxUniversidad Siglo 21 · Innova Educa 21 · Feria21 Tech · Meet the mentors de Endeavor",
 };
 
 export const chatMock = {

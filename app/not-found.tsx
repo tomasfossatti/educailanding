@@ -4,7 +4,7 @@ import { ROUTES } from "@/content/site";
 
 export default function NotFound() {
   return (
-    <Section opening>
+    <Section opening className="section--404">
       <div className="grid">
         <div className="d-8 stack">
           <p className="label">Error 404</p>

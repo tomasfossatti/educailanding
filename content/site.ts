@@ -5,7 +5,13 @@ export const YOUTUBE_TEDX_URL = "https://www.youtube.com/watch?v=n1LSi7t5WKs";
 export const PERSONAL_SITE_URL = "https://tomasfossatti.vercel.app";
 
 export const PILOT_CTA = "Sumate al piloto 2027";
-export const NAV_CTA = "Sumarme al piloto 2027";
+/** Mismo texto que el CTA del cuerpo, para que la acción se nombre igual en todo el sitio. */
+export const NAV_CTA = PILOT_CTA;
+
+/** Rótulos de interfaz (no son contenido editorial). */
+export const MENU_LABEL = "Menú";
+export const NEW_TAB_LABEL = "(se abre en una pestaña nueva)";
+export const FOOTER_NAV_LABEL = "Secundaria";
 /** Pie de página: el nombre enlaza al sitio personal de Tomás. */
 export const FOOTER = {
   before: "Fundado por ",
@@ -23,7 +29,7 @@ export const ROUTES = {
 export const NAV_LINKS = [
   { href: ROUTES.inicio, label: "Inicio" },
   { href: ROUTES.resultados, label: "Resultados" },
-  { href: ROUTES.tecnico, label: "Funcionamiento técnico" },
+  { href: ROUTES.tecnico, label: "Cómo funciona" },
   { href: ROUTES.quienSoy, label: "Quién soy" },
 ] as const;
 

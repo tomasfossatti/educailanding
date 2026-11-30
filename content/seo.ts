@@ -5,7 +5,7 @@ import { INSTAGRAM_URL, PERSONAL_SITE_URL, YOUTUBE_TEDX_URL } from "./site";
  * Se usa en el sitemap, en los datos estructurados y en «Actualizado en…».
  * Actualizala cada vez que cambies textos o datos del sitio.
  */
-export const CONTENT_UPDATED = "2026-11-19";
+export const CONTENT_UPDATED = "2026-11-30";
 
 export const SITE_NAME = "Educai";
 export const SITE_LOCALE = "es-AR";

@@ -31,8 +31,8 @@ export async function renderOgImage({ title, kicker }: { title: string; kicker?:
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ffffff",
-          color: "#171717",
+          background: "#faf8f4",
+          color: "#16211c",
           padding: "72px 80px",
           fontFamily: "Geist",
         }}
@@ -43,7 +43,7 @@ export async function renderOgImage({ title, kicker }: { title: string; kicker?:
               width: 44,
               height: 44,
               borderRadius: 10,
-              background: "#171717",
+              background: "#1d4a39",
               color: "#ffffff",
               display: "flex",
               alignItems: "center",
@@ -57,7 +57,7 @@ export async function renderOgImage({ title, kicker }: { title: string; kicker?:
           <div style={{ fontSize: 32, fontWeight: 600, letterSpacing: "-0.04em" }}>{SITE_NAME}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          {kicker ? <div style={{ fontSize: 28, color: "#5c5c5c" }}>{kicker}</div> : null}
+          {kicker ? <div style={{ fontSize: 28, color: "#47534d" }}>{kicker}</div> : null}
           <div
             style={{
               fontSize: title.length > 48 ? 64 : 76,
@@ -78,10 +78,10 @@ export async function renderOgImage({ title, kicker }: { title: string; kicker?:
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #e0e0e0",
+            borderTop: "1px solid #d8d2c6",
             paddingTop: 28,
             fontSize: 24,
-            color: "#5c5c5c",
+            color: "#47534d",
           }}
         >
           <span>{OG_IMAGE.footer}</span>

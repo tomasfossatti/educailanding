@@ -178,7 +178,7 @@ Prioridad: **Alta** (afecta identidad, conversión o rompe la composición), **M
 | P-33 | Quién soy Q-4, TEDx | Texto en 5 columnas y foto desde la columna 9: quedan 3 columnas vacías entre texto y foto | Composición desbalanceada | Texto en 6 columnas; foto en 4 columnas desde la 9; en tablet, 4 + 2 columnas (Q-4) | Baja |
 | P-34 | Fotos | Radio de 6 px en fotos y 12 px en paneles | Inconsistencia de formas | Fotos y paneles con `--radius` (12 px) | Baja |
 | P-35 | Iconografía | No hay sistema de íconos; las flechas son caracteres sueltos ("→") | Recursos gráficos improvisados | Cuatro íconos lineales en SVG propio (C-25) | Baja |
-| P-36 | Microinteracciones | Solo cambios de opacidad o color en 120 ms; nada responde al presionar ni a la entrada en pantalla | Interfaz estática | Estados de botón, flecha de enlace, acordeón y barras que crecen al entrar (4.10, 6) | Baja |
+| P-36 | Microinteracciones | Solo cambios de opacidad o color en 120 ms; nada responde al presionar ni a la entrada en pantalla | Interfaz estática | Estados de botón, flecha de enlace, acordeón y entrada del menú (4.10, 6) | Baja |
 | P-37 | Marca: `app/icon.svg`, `public/logo.png`, `lib/og.tsx` | Íconos e imágenes para compartir en `#171717` y blanco | Al aplicar la nueva paleta quedarían desalineados | Recolorear con los valores de 4.1 (F-7) | Media |
 | P-38 | Modo oscuro | La franja de contraste se invierte; la burbuja del estudiante pasa a gris claro | Pierde coherencia con el modo claro | Tokens oscuros de 4.1 | Baja |
 | P-39 | Código | `Header` arma el CTA con `<a className="button">` en lugar de `<Button>`; `Closing` crea su propio `<section>`; la marca "Educai" está duplicada en `Header` y `Footer`; `.mono` y `.numeric` no se usan | Duplicación y deuda menor | Refactor de 7.1 | Baja |
@@ -539,29 +539,7 @@ Clases de tablet a agregar dentro de `@media (min-width: 640px)`:
 Reglas:
 
 1. Todas las animaciones van dentro de `@media (prefers-reduced-motion: no-preference)`. El bloque `prefers-reduced-motion: reduce` existente se conserva.
-2. Las barras crecen con animaciones ligadas al scroll, como mejora progresiva sin JavaScript:
-
-```css
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .bars__fill,
-    .topics__fill,
-    .rating__span {
-      transform-origin: left center;
-      animation: bar-grow linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 35%;
-    }
-  }
-}
-
-@keyframes bar-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-```
-
-   En navegadores sin soporte, las barras se ven completas desde el inicio.
+2. **Las barras no se animan.** La primera versión de esta especificación proponía hacerlas crecer con `animation-timeline: view()`. Al implementarla, las capturas de página completa mostraron las barras vacías o a medio llenar, porque la animación las deja en cero mientras están fuera de la vista. Como son la evidencia principal del sitio, tienen que verse completas en cualquier captura, impresión o render estático, así que la animación se descartó.
 3. No hay animaciones de aparición de texto ni de secciones.
 
 ### 4.11 Capas (z-index)
@@ -1550,7 +1528,7 @@ Sin cambios de marcado. Estilos:
 | `.bars__scale` | `margin-top: var(--space-2); color: var(--text-tertiary); font-size: var(--type-meta); font-variant-numeric: tabular-nums;` |
 | `.bar-group + .bar-group` | `margin-top: var(--space-8)` |
 
-Animación de crecimiento según 4.10.
+Sin animación (ver 4.10).
 
 ### C-17 RatingRange (`components/Bars.tsx`)
 
@@ -1778,6 +1756,7 @@ No se crean rutas, páginas ni archivos de contenido nuevos.
 |---|---|---|
 | `MENU_LABEL` | `Menú` | Botón del menú en pantallas de menos de 1024 px |
 | `NEW_TAB_LABEL` | `(se abre en una pestaña nueva)` | Texto oculto en enlaces y botones externos |
+| `FOOTER_NAV_LABEL` | `Secundaria` | Nombre accesible de la navegación del footer (E-5), para distinguirla de la principal |
 
 No son contenido editorial: son rótulos de interfaz necesarios para el menú y la accesibilidad.
 
@@ -1790,7 +1769,6 @@ No son contenido editorial: son rótulos de interfaz necesarios para el menú y 
 | El menú sin JavaScript queda inaccesible | `data-menu="ready"` solo se agrega al hidratar (C-03) |
 | Contraste de tokens en modo oscuro | Tabla de 4.1.1 y verificación de 10.5 |
 | Conflictos con los PR #4 y #5 | Se resuelve con `E-0` antes de empezar |
-| La animación de barras genera saltos en navegadores sin soporte | Está dentro de `@supports (animation-timeline: view())` |
 
 ---
 
@@ -1848,7 +1826,7 @@ Verificación: la familia computada de `h1.display` incluye Newsreader; el fondo
 ### F-6 Responsive, movimiento y modo oscuro
 
 1. Revisar cada página a 320, 390, 640, 768, 1024, 1280 y 1440 px contra la Sección 5.
-2. Agregar la animación de barras (4.10) y la entrada del menú (C-03).
+2. Agregar la entrada del menú (C-03).
 3. Revisar las cuatro páginas con `prefers-color-scheme: dark`.
 4. Commit: `Ajustar responsive, movimiento y modo oscuro`.
 
@@ -1926,7 +1904,7 @@ El rediseño está terminado cuando se cumplen todos los criterios. Cada uno ind
 | RS-04 | A 768 px, la foto de apertura de Quién soy mide 221 px de ancho y el bloque "+11" de Resultados ocupa todo el ancho | Medición |
 | RS-05 | A 390 px, el ciclo de 9 pasos de Funcionamiento técnico mide ≤1.050 px y el contexto de Resultados ≤240 px | Medición |
 | RS-06 | A 390 px, el flujo de datos de T-5 es vertical (cada nodo en su renglón) | Captura |
-| RS-07 | Alto total a 390 px, como tope para que el cuerpo de 17 px no alargue las páginas: Inicio ≤10.000 px (hoy 10.523; el acordeón lo reduce); Resultados ≤4.900 px (hoy 4.632); Funcionamiento técnico ≤11.900 px (hoy 11.352); Quién soy ≤7.900 px (hoy 7.526) | `scrollHeight` |
+| RS-07 | Alto total a 390 px, como tope para que el cuerpo de 17 px no alargue las páginas: Inicio ≤10.300 px (antes 10.523; el acordeón lo reduce y la línea de E-2 lo alarga); Resultados ≤5.300 px (antes 4.632; la foto del póster de E-4 suma unos 400 px); Funcionamiento técnico ≤11.900 px (antes 11.352); Quién soy ≤7.900 px (antes 7.526) | `scrollHeight` |
 | RS-08 | A <640 px, los botones de I-1 y del cierre ocupan todo el ancho | Medición |
 
 ### 9.4 Funcionales
@@ -2034,7 +2012,7 @@ Con Playwright, en cada página y en 390, 768 y 1440 px, registrar:
 | Enlace de navegación | Reposo, hover, actual, foco |
 | Botón de menú | Cerrado, abierto, foco; Escape |
 | Pregunta frecuente | Cerrada, abierta, hover, foco |
-| Barras | Con y sin `animation-timeline`; con `prefers-reduced-motion: reduce` |
+| Barras | Completas en capturas de página completa (no hay animación) |
 
 Contraste: calcular con la fórmula WCAG los pares de 4.1.1 sobre los colores computados reales (no sobre los tokens) en ambos modos. Opcional: correr `npx @axe-core/cli` contra `http://localhost:3000` y sus tres rutas, sin agregarlo a `package.json`.
 
@@ -2111,6 +2089,8 @@ Antes de abrir el PR: `npm run typecheck` y `npm run build` en limpio (`rm -rf .
 
 Estas recomendaciones no forman parte del rediseño visual. Cada una resuelve un problema de UX detectado, pero cambia estructura, contenido o gestión del repositorio, así que **solo se implementan si el usuario las aprueba una por una**.
 
+Estado al 30/11/2026: el usuario aprobó todas ("hacé todo vos, te doy el ok"). E-0 se ejecutó cerrando los PR #4 y #5 con un comentario; E-1 a E-7 están implementadas junto con el rediseño.
+
 | ID | Recomendación | Problema que resuelve | Especificación si se aprueba | Archivos |
 |---|---|---|---|---|
 | E-0 | Cerrar los PR #4 y #5 como reemplazados por esta especificación | Ambos parten de `4cc0642`; fusionarlos revertiría el trabajo de `main` (SEO, GEO, fotos, `llms.txt`) | Cerrar con un comentario que enlace este documento. La alternativa es conservar alguna idea puntual de "el cuaderno del docente" y trasladarla a este sistema | GitHub |
@@ -2143,3 +2123,21 @@ Todas en `docs/auditoria-ui/capturas/`, tomadas el 30/11/2026 sobre `https://edu
 Referencias de la dirección propuesta (maqueta parcial, ver 3.9): `docs/auditoria-ui/referencia/maqueta-inicio-{claro-1440,claro-768,claro-390,oscuro-1440}.jpg`.
 
 Problemas con referencia directa a captura: P-01 y P-17 (`antes-inicio-1440-pantalla1.jpg`), P-03 (`antes-resultados-1440.jpg`), P-09 (`antes-inicio-390-pantalla1.jpg`), P-12 (`antes-hover-cta-1440.jpg`), P-14 (`antes-quien-soy-768.jpg`, `antes-resultados-768.jpg`), P-20 (`antes-oscuro-inicio-1440-cita.jpg`), P-25 (`antes-inicio-390.jpg`), P-30 (`antes-funcionamiento-tecnico-390.jpg`).
+
+---
+
+## ANEXO C. Registro de implementación (30/11/2026)
+
+El rediseño se implementó sobre `main` siguiendo este documento. Estas son las diferencias respecto de lo especificado y su motivo:
+
+| Punto | Especificado | Implementado | Motivo |
+|---|---|---|---|
+| 4.10, C-16 | Barras que crecen con `animation-timeline: view()` | Sin animación | Las capturas de página completa mostraban las barras vacías (ver 4.10) |
+| C-19, T-3 | Marcador del umbral estático solo por debajo de 640 px | Estático por debajo de 1024 px | A 768 px el marcador, en una sola línea sobre la tercera columna, desbordaba 67 px |
+| C-01 | Barra del header con `height: var(--header-height)` | `min-height: calc(var(--header-height) - var(--border-width))` | El borde inferior sumaba 1 px y el header medía 65 y 57 px |
+| Base | Anillo de foco con `border-radius` | Sin `border-radius` en `:focus-visible` | Redondear en el foco cambiaba la forma del elemento enfocado; el contorno ya sigue el radio propio de cada elemento |
+| R-2 | — | Los nombres de grupo de `AdoptionBars` pasan de `h4` a `h3` | Corrige un salto de encabezados (H2 → H4) que ya existía en producción; no cambia nada visual |
+| E-4 | Foto del póster de hasta 280 px | 200 px por debajo de 640 px | En celular empujaba la cifra "+11" fuera de la primera pantalla |
+
+Verificación al cierre: `npm run typecheck` y `npm run build` sin errores; axe (WCAG 2.2 AA) sin fallas en las cuatro páginas y la 404, en claro y oscuro, a 1440 y 390 px; sin desborde horizontal a 1440, 1280, 768 y 390 px; header de 64 y 56 px; menú, acordeón y teclado probados; texto visible idéntico al de producción salvo las excepciones de CT-02 y los agregados aprobados en E-2 y E-4. Capturas "después" en `docs/auditoria-ui/capturas/` con el prefijo `despues-`.
+

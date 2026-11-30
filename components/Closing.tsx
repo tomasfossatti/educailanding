@@ -1,4 +1,5 @@
 import { Button } from "./Button";
+import { Section } from "./Section";
 
 type ClosingProps = {
   id: string;
@@ -8,17 +9,17 @@ type ClosingProps = {
   cta: string;
 };
 
-/** Cierre de página: la decisión que pedimos, con una sola acción. */
+/** Cierre de página: panel verde con la decisión que pedimos y una sola acción. */
 export function Closing({ id, title, text, href, cta }: ClosingProps) {
   return (
-    <section className="section" aria-labelledby={id}>
-      <div className="container">
-        <div className="grid closing">
-          <h2 id={id} className="title d-7">
+    <Section closing labelledBy={id}>
+      <div className="closing">
+        <div className="grid">
+          <h2 id={id} className="closing__title d-7">
             {title}
           </h2>
           <div className="d-from-8 closing__body">
-            <p className="secondary">{text}</p>
+            <p className="closing__text">{text}</p>
             <div className="actions">
               <Button href={href} size="large">
                 {cta}
@@ -27,6 +28,6 @@ export function Closing({ id, title, text, href, cta }: ClosingProps) {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

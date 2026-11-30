@@ -1,20 +1,34 @@
 import type { ReactNode } from "react";
 
 type SectionProps = {
-  /** "contrast": franja invertida (una por página). "secondary": franja gris con borde. */
+  /** "contrast": franja verde (solo en Inicio). "secondary": franja hundida con borde. */
   band?: "contrast" | "secondary";
   /** Primera sección de la página, con menos aire arriba. */
   opening?: boolean;
+  /** Sección del panel de cierre (sin filete arriba). */
+  closing?: boolean;
+  /** Con `false`, la sección no lleva el filete automático que separa dos secciones lisas. */
+  rule?: boolean;
   labelledBy?: string;
   className?: string;
   children: ReactNode;
 };
 
-export function Section({ band, opening = false, labelledBy, className = "", children }: SectionProps) {
+export function Section({
+  band,
+  opening = false,
+  closing = false,
+  rule = true,
+  labelledBy,
+  className = "",
+  children,
+}: SectionProps) {
   const classes = [
     "section",
     band ? `band band--${band}` : "",
     opening ? "section--opening" : "",
+    closing ? "section--closing" : "",
+    rule ? "" : "section--no-rule",
     className,
   ]
     .filter(Boolean)

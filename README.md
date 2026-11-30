@@ -14,10 +14,12 @@ npm run dev
 ## Dónde cambiar cada cosa
 
 - Textos y datos de cada página: `content/inicio.ts`, `content/resultados.ts`, `content/tecnico.ts`, `content/quien-soy.ts`.
-- Formulario, Instagram, correo, enlace de TEDx y fotos: `content/site.ts`.
-- Colores, tipografías y espacios: los tokens están al principio de `app/globals.css`, con su versión para modo oscuro justo debajo (se activa sola según el sistema). El sitio es monocromático: `--accent` vale lo mismo que el color del texto y se usa en botones y en la serie destacada de los gráficos.
-- Tipografía: Geist para todo el texto y Geist Mono solo para identificadores técnicos (por ejemplo `NO_DATA` o `DRAFT`).
-- Grilla: 12 columnas en escritorio, 6 en tablet y 4 en celular (`.grid` con las clases `d-*` y `t-*`).
+- Formulario, Instagram, correo, enlace de TEDx, fotos y rótulos de interfaz (menú, aviso de pestaña nueva): `content/site.ts`.
+- Diseño: la dirección visual "Pizarrón y evidencia" está especificada en `docs/EDUCAI_UI_AUDIT_AND_IMPLEMENTATION_SPEC.md`, que es la fuente de verdad para cualquier cambio visual.
+- Colores, tipografías, espacios, radios, sombras y duraciones: los tokens están al principio de `app/globals.css`, con su versión para modo oscuro justo debajo (se activa sola según el sistema). El color de marca es el verde pizarrón `--brand` (`#1D4A39`); el amarillo tiza `--highlight` (`#F2C94C`) es el único resaltado y nunca se usa como color de texto sobre el fondo claro. Fuera de los tokens no hay valores hexadecimales.
+- Tipografía: Newsreader para títulos, citas y la marca; Geist para el cuerpo, la interfaz y las cifras; Geist Mono para etiquetas, índices e identificadores técnicos (por ejemplo `NO_DATA` o `DRAFT`).
+- Grilla: 12 columnas desde 1024 px, 6 desde 640 px y 4 en celular (`.grid` con las clases `d-*` y `t-1` a `t-6`).
+- Componentes compartidos: `components/` (header con menú, footer, botones y enlaces, íconos propios en `Icons.tsx`, marca en `Wordmark.tsx`, cierre de página, gráficos).
 - Fotos: `public/photos/`, con su catálogo (tamaño y texto alternativo) en `PHOTOS` de `content/site.ts`. Las fotos de Tomás salen del sitio personal (repo `landing-tomas-fossatti`, carpeta `public/images/registro/`).
 
 ## SEO y GEO

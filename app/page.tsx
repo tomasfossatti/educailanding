@@ -3,6 +3,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { ApprovalBars } from "@/components/Bars";
 import { Button, TextLink } from "@/components/Button";
 import { Closing } from "@/components/Closing";
+import { Plus } from "@/components/Icons";
+import { PhotoFrame } from "@/components/PhotoFrame";
 import { ProductView } from "@/components/ProductView";
 import { Section, SectionHead } from "@/components/Section";
 import { Sequence } from "@/components/Sequence";
@@ -20,7 +22,7 @@ import {
 import { approvals } from "@/content/resultados";
 import { pageMetadata } from "@/lib/seo";
 import { homeGraph } from "@/lib/structured-data";
-import { FORM_URL, PILOT_CTA, ROUTES } from "@/content/site";
+import { FORM_URL, PHOTOS, PILOT_CTA, ROUTES } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata("inicio", ROUTES.inicio);
 
@@ -49,6 +51,7 @@ export default function InicioPage() {
                 {hero.secondaryCta}
               </Button>
             </div>
+            <p className="proof label">{hero.proof}</p>
           </div>
           <ProductView className="d-from-8" />
         </div>
@@ -58,8 +61,8 @@ export default function InicioPage() {
       <Section labelledBy="tension-title">
         <SectionHead id="tension-title" title={tension.title} />
         <div className="pairs">
-          <h3 className="h3 pairs__head">{teachers.title}</h3>
-          <h3 className="h3 pairs__head">{students.title}</h3>
+          <h3 className="h3 pairs__head pairs__head--teachers">{teachers.title}</h3>
+          <h3 className="h3 pairs__head pairs__head--students">{students.title}</h3>
           {teachers.items.map((item, index) => (
             <TensionRow key={item} teacher={item} student={students.items[index]} />
           ))}
@@ -73,17 +76,17 @@ export default function InicioPage() {
       {/* El producto */}
       <Section labelledBy="product-title">
         <SectionHead id="product-title" title={product.title} />
-        <div className="grid">
+        <div className="grid audiences">
           {product.audiences.map((audience) => (
-            <div key={audience.label} className="d-6 t-3 peer">
+            <div key={audience.label} className="d-6 t-3 peer card">
               <p className="label">{audience.label}</p>
               <h3 className="h3">{audience.title}</h3>
-              <p className="secondary">{audience.text}</p>
+              <p>{audience.text}</p>
             </div>
           ))}
         </div>
-        <h3 className="visually-hidden">{product.principlesLabel}</h3>
-        <ul className="grid mt-16">
+        <h3 className="label principles-label mt-16">{product.principlesLabel}</h3>
+        <ul className="grid principles">
           {product.principles.map((principle) => (
             <li key={principle.title} className="d-3 t-3 peer peer--rule">
               <h4 className="h4">{principle.title}</h4>
@@ -115,7 +118,7 @@ export default function InicioPage() {
       <Section band="secondary" labelledBy="results-title">
         <SectionHead id="results-title" title={resultsTeaser.title} />
         <div className="grid">
-          <figure className="d-7 figure">
+          <figure className="d-7 t-6 figure">
             <div className="delta">
               <span className="delta__value">+{after.approved - before.approved}</span>
               <span className="secondary">{approvals.deltaSuffix}</span>
@@ -125,14 +128,16 @@ export default function InicioPage() {
               {approvals.title}. {resultsTeaser.disclaimer}
             </figcaption>
           </figure>
-          <div className="d-from-9 stack-loose">
-            {resultsTeaser.stats.map((stat) => (
-              <div key={stat.label} className="peer--rule">
-                <p className="label">{stat.label}</p>
-                <span className="stat__value">{stat.value}</span>
-                <p className="stat__detail">{stat.detail}</p>
-              </div>
-            ))}
+          <div className="d-from-9 t-6 stack-loose">
+            <div className="stats-pair">
+              {resultsTeaser.stats.map((stat) => (
+                <div key={stat.label} className="peer--rule">
+                  <p className="label">{stat.label}</p>
+                  <span className="stat__value">{stat.value}</span>
+                  <p className="stat__detail">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
             <div>
               <Button href={ROUTES.resultados} variant="secondary">
                 {resultsTeaser.link}
@@ -169,10 +174,18 @@ export default function InicioPage() {
 
       {/* Por qué me importa */}
       <Section labelledBy="why-title">
-        <div className="grid rule">
-          <h2 id="why-title" className="h2 d-5">
-            {whyItMatters.title}
-          </h2>
+        <div className="grid">
+          <div className="d-5 split__aside">
+            <h2 id="why-title" className="h2">
+              {whyItMatters.title}
+            </h2>
+            <PhotoFrame
+              photo={PHOTOS.feria21Presentacion}
+              ratio="square"
+              sizes="320px"
+              className="why-photo"
+            />
+          </div>
           <div className="d-from-7 prose prose--lede">
             {whyItMatters.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -186,18 +199,21 @@ export default function InicioPage() {
 
       {/* Preguntas frecuentes */}
       <Section labelledBy="faq-title">
-        <div className="grid rule">
-          <h2 id="faq-title" className="h2 d-4">
+        <div className="grid">
+          <h2 id="faq-title" className="h2 d-4 split__aside">
             {faq.title}
           </h2>
-          <dl className="d-from-6 faq">
+          <div className="d-from-6 faq">
             {faq.items.map((item) => (
-              <div key={item.question} className="faq__item">
-                <dt className="h4">{item.question}</dt>
-                <dd className="secondary">{item.answer}</dd>
-              </div>
+              <details key={item.question} className="faq__item">
+                <summary className="faq__question">
+                  <span>{item.question}</span>
+                  <Plus className="faq__icon" />
+                </summary>
+                <p className="faq__answer">{item.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </Section>
 
@@ -211,11 +227,11 @@ function TensionRow({ teacher, student }: { teacher: string; student: string }) 
   return (
     <>
       <p className="pairs__cell">
-        <span className="pairs__who label">{teachers.title}</span>
+        <span className="pairs__who pairs__who--teachers label">{teachers.title}</span>
         {teacher}
       </p>
       <p className="pairs__cell">
-        <span className="pairs__who label">{students.title}</span>
+        <span className="pairs__who pairs__who--students label">{students.title}</span>
         {student}
       </p>
     </>

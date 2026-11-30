@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/Button";
 import { Closing } from "@/components/Closing";
 import { WithCodes } from "@/components/Codes";
+import { ArrowRight, Check } from "@/components/Icons";
 import { Section, SectionHead } from "@/components/Section";
 import { Sequence } from "@/components/Sequence";
 import { CONTENT_UPDATED, UPDATED_LABEL } from "@/content/seo";
@@ -42,10 +43,16 @@ export default function TecnicoPage() {
             </p>
           </div>
           <div className="d-12 opening-meta">
-            <p className="secondary">
-              <span className="label">{hero.stackLabel} </span>
-              {hero.stack.join(", ")}.
-            </p>
+            <div className="stack-label">
+              <p className="label">{hero.stackLabel}</p>
+              <ul className="chips">
+                {hero.stack.map((item) => (
+                  <li key={item} className="chip">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Button href={FORM_URL}>{PILOT_CTA}</Button>
           </div>
         </div>
@@ -73,7 +80,7 @@ export default function TecnicoPage() {
 
       {/* Tutor con contenido validado */}
       <Section labelledBy="tutor-title">
-        <div className="grid rule">
+        <div className="grid">
           <div className="d-6 t-3">
             <h2 id="tutor-title" className="h2">
               {validatedTutor.title}
@@ -128,7 +135,10 @@ export default function TecnicoPage() {
           </ul>
           <figcaption className="threshold__axis meta">
             <span>{signals.scaleLabel}</span>
-            <span aria-hidden="true">{signals.scaleEnd} →</span>
+            <span aria-hidden="true">
+              {signals.scaleEnd}
+              <ArrowRight />
+            </span>
           </figcaption>
         </figure>
 
@@ -148,11 +158,9 @@ export default function TecnicoPage() {
 
       {/* Privacidad desde la arquitectura */}
       <Section labelledBy="privacy-title">
-        <div className="rule">
-          <SectionHead id="privacy-title" title={privacy.title}>
-            <p className="secondary prose">{privacy.text}</p>
-          </SectionHead>
-        </div>
+        <SectionHead id="privacy-title" title={privacy.title}>
+          <p className="secondary prose">{privacy.text}</p>
+        </SectionHead>
         <h3 className="label mb-8">{privacy.flowLabel}</h3>
         <ol className="flow" aria-label={privacy.flowLabel}>
           {privacy.flow.map((step, index) => {
@@ -162,7 +170,7 @@ export default function TecnicoPage() {
                 <span className={`flow__node${isLast ? " flow__node--end" : ""}`}>{step}</span>
                 {isLast ? null : (
                   <span className="flow__arrow" aria-hidden="true">
-                    →
+                    <ArrowRight />
                   </span>
                 )}
               </li>
@@ -192,7 +200,7 @@ export default function TecnicoPage() {
         </div>
         <ul className="grid">
           {roadmap.engines.map((engine) => (
-            <li key={engine.title} className="d-4 peer peer--rule">
+            <li key={engine.title} className="d-4 peer peer--planned">
               <h3 className="h4">{engine.title}</h3>
               {engine.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="secondary">
@@ -204,7 +212,7 @@ export default function TecnicoPage() {
         </ul>
         <ul className="grid mt-16">
           {roadmap.proposals.map((proposal) => (
-            <li key={proposal.title} className="d-6 t-3 peer peer--rule">
+            <li key={proposal.title} className="d-6 t-3 peer peer--planned">
               <h3 className="h4">{proposal.title}</h3>
               <p className="secondary">{proposal.text}</p>
             </li>
@@ -216,18 +224,24 @@ export default function TecnicoPage() {
       <Section labelledBy="mvp-title">
         <SectionHead id="mvp-title" title={mvpStatus.title} />
         <div className="grid">
-          {[mvpStatus.done, mvpStatus.pending].map((group, groupIndex) => (
-            <div key={group.title} className={groupIndex === 0 ? "d-6 t-3" : "d-from-7 t-3"}>
-              <h3 className="h3">
-                {group.title} <span className="count">{group.items.length}</span>
-              </h3>
-              <ul className={`list-ruled mt-8${groupIndex === 0 ? "" : " secondary"}`}>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {[mvpStatus.done, mvpStatus.pending].map((group, groupIndex) => {
+            const isDone = groupIndex === 0;
+            return (
+              <div key={group.title} className={isDone ? "d-6 t-3" : "d-from-7 t-3"}>
+                <h3 className="h3">
+                  {group.title} <span className="count">{group.items.length}</span>
+                </h3>
+                <ul className={`list-ruled mt-8${isDone ? "" : " list-ruled--pending"}`}>
+                  {group.items.map((item) => (
+                    <li key={item}>
+                      {isDone ? <Check className="list-ruled__icon" /> : null}
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
         <p className="caption mt-10">{mvpStatus.note}</p>
       </Section>
